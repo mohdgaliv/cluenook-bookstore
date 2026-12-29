@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://mohdgaliv.github.io/cluenook-bookstore/sitemap.xml
