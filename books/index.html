@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>All Books — ClueNook by Anjeem Jahan</title>
+<meta name="description" content="Browse all ClueNook books by Anjeem Jahan: cozy detective puzzle mysteries, logic puzzles and large-print word searches. Search, filter by category, and order on Amazon.">
+<link rel="canonical" href="https://mohdgaliv.github.io/cluenook-bookstore/books/">
+<meta property="og:title" content="All Books — ClueNook by Anjeem Jahan">
+<meta property="og:description" content="Browse the full ClueNook shelf: mysteries, puzzles and brain games for adults.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mohdgaliv.github.io/cluenook-bookstore/books/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔍</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/styles.css">
+</head>
+<body data-page="books">
+<header class="site-header" id="site-header"></header>
+<main>
+  <section class="page-hero">
+    <div class="wrap">
+      <p class="eyebrow">The ClueNook Shelf</p>
+      <h1 id="catalog-title">All Books</h1>
+      <p>Every ClueNook title in one place. Search by title or author, filter by category, and open a book to see its story, price and Amazon order link.</p>
+    </div>
+  </section>
+  <section class="section" style="padding-top:36px">
+    <div class="wrap">
+      <div class="catalog-tools">
+        <input type="search" id="catalog-search" placeholder="Search title or author…" aria-label="Search books">
+        <label class="sr-only" for="catalog-sort" style="position:absolute;left:-9999px">Sort books</label>
+        <select id="catalog-sort">
+          <option value="newest">Sort: Newest first</option>
+          <option value="az">Sort: A to Z</option>
+          <option value="price-low">Sort: Price low to high</option>
+          <option value="price-high">Sort: Price high to low</option>
+        </select>
+        <button class="btn ghost small" id="clear-filters">Clear filters</button>
+      </div>
+      <div class="pills" id="catalog-pills" role="group" aria-label="Filter by category"></div>
+      <p class="results-count" id="catalog-count"></p>
+      <div class="grid" id="catalog-grid"></div>
+      <div class="load-more">
+        <button class="btn ghost" id="load-more" style="display:none">Load More Books</button>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="site-footer" id="site-footer"></footer>
+<script>window.CLUE_ROOT = "../";</script>
+<script src="../assets/js/config.js"></script>
+<script src="../data/books.js"></script>
+<script src="../assets/js/app.js"></script>
+</body>
+</html>

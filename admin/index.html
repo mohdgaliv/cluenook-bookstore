@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Admin — ClueNook Bookstore</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔍</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/styles.css">
+</head>
+<body data-page="admin">
+<div class="admin-banner" id="admin-banner">⚠️ DEMO MODE — database abhi connected nahi hai. Yahan ke changes permanently save nahi honge. Asli books Muse data file se add karta hai; Supabase setup ke baad ye panel live ho jayega.</div>
+<header class="site-header" id="site-header"></header>
+<main>
+  <div class="admin-wrap">
+    <p class="eyebrow">ClueNook Admin</p>
+    <h1 class="serif" style="font-size:2.4rem">Dashboard</h1>
+    <p style="color:var(--muted);max-width:680px">Books, categories aur publishing yahan se manage hoga. Demo mode mein sab kuch sirf is browser session mein badalta hai — page refresh karte hi original data wapas aa jayega.</p>
+
+    <div class="stat-grid" id="stat-grid"></div>
+
+    <section class="panel">
+      <h2>Manage Books</h2>
+      <div class="catalog-tools">
+        <input type="search" id="admin-search" placeholder="Search books…" aria-label="Search books in admin">
+        <button class="btn small" id="add-book-btn">+ Add New Book</button>
+      </div>
+      <div class="table-scroll">
+        <table class="admin-table" id="admin-table">
+          <thead><tr>
+            <th>Cover</th><th>Title</th><th>Category</th><th>Price</th><th>Status</th><th>Flags</th><th>Actions</th>
+          </tr></thead>
+          <tbody id="admin-tbody"></tbody>
+        </table>
+      </div>
+      <p id="admin-empty" class="search-empty" style="display:none">No books match your search.</p>
+    </section>
+
+    <section class="panel" id="book-form-panel" style="display:none">
+      <h2 id="form-title">Add New Book</h2>
+      <form id="book-form">
+        <div class="form-grid">
+          <div class="field"><label for="f-title">Book title *</label><input id="f-title" required></div>
+          <div class="field"><label for="f-subtitle">Subtitle</label><input id="f-subtitle"></div>
+          <div class="field"><label for="f-author">Author *</label><input id="f-author" value="Anjeem Jahan" required></div>
+          <div class="field"><label for="f-slug">Slug (URL)</label><input id="f-slug" placeholder="auto from title"></div>
+          <div class="field full"><label for="f-short">Short description</label><textarea id="f-short"></textarea></div>
+          <div class="field full"><label for="f-full">Full description</label><textarea id="f-full" style="min-height:140px"></textarea></div>
+          <div class="field"><label for="f-category">Category</label><select id="f-category"></select></div>
+          <div class="field"><label for="f-format">Format</label>
+            <select id="f-format"><option>Paperback</option><option>Kindle eBook</option><option>Hardcover</option></select></div>
+          <div class="field"><label for="f-price">Price (USD)</label><input id="f-price" type="number" step="0.01" min="0"></div>
+          <div class="field"><label for="f-price-gbp">Price (GBP, optional)</label><input id="f-price-gbp" type="number" step="0.01" min="0"></div>
+          <div class="field"><label for="f-pages">Pages</label><input id="f-pages" type="number" min="0"></div>
+          <div class="field"><label for="f-date">Publication date</label><input id="f-date" type="date"></div>
+          <div class="field"><label for="f-amazon-us">Amazon URL (US)</label><input id="f-amazon-us" type="url" placeholder="https://www.amazon.com/dp/…"></div>
+          <div class="field"><label for="f-amazon-uk">Amazon URL (UK)</label><input id="f-amazon-uk" type="url" placeholder="https://www.amazon.co.uk/dp/…"></div>
+          <div class="field"><label for="f-asin">ASIN</label><input id="f-asin"></div>
+          <div class="field"><label for="f-isbn">ISBN</label><input id="f-isbn"></div>
+          <div class="field full"><label for="f-highlights">Highlights (one per line)</label><textarea id="f-highlights"></textarea></div>
+          <div class="field"><label for="f-cover">Cover image</label><input id="f-cover" type="file" accept="image/*"></div>
+          <div class="field"><label>Cover preview</label>
+            <img id="cover-preview" alt="Cover preview" style="width:110px;border-radius:8px;display:none"></div>
+          <div class="field full">
+            <div class="check-row">
+              <label><input type="checkbox" id="f-featured"> Featured</label>
+              <label><input type="checkbox" id="f-popular"> Popular / Best Seller</label>
+              <label><input type="checkbox" id="f-new"> New Release</label>
+            </div>
+          </div>
+        </div>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:24px">
+          <button type="button" class="btn ghost" id="save-draft">Save Draft</button>
+          <button type="button" class="btn ghost" id="preview-btn">Preview</button>
+          <button type="submit" class="btn">Publish Book</button>
+          <button type="button" class="btn ghost" id="cancel-form">Cancel</button>
+        </div>
+        <p id="form-msg" style="margin-top:16px;color:var(--forest);font-weight:600"></p>
+      </form>
+    </section>
+
+    <section class="panel">
+      <h2>Categories</h2>
+      <div id="admin-categories"></div>
+      <p style="color:var(--muted);margin-top:14px;font-size:.94rem">Categories Supabase setup ke baad yahan se add/edit hongi. Abhi ye website ki fixed category list hai.</p>
+    </section>
+
+    <section class="panel">
+      <h2>Setup status</h2>
+      <table class="spec-table">
+        <tr><th>Database (Supabase)</th><td id="setup-supabase">Not configured — demo mode</td></tr>
+        <tr><th>Analytics (GA4)</th><td id="setup-ga">Not configured — views/clicks not collected</td></tr>
+        <tr><th>Newsletter</th><td id="setup-newsletter">Not configured — signup shows honest “coming soon” message</td></tr>
+      </table>
+    </section>
+  </div>
+</main>
+<div class="modal-back" id="preview-modal">
+  <div class="modal">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px">
+      <h2 class="serif" style="font-size:1.6rem">Book Preview</h2>
+      <button class="icon-btn" id="preview-close" aria-label="Close preview">✕</button>
+    </div>
+    <div id="preview-body"></div>
+  </div>
+</div>
+<footer class="site-footer" id="site-footer"></footer>
+<script>window.CLUE_ROOT = "../";</script>
+<script src="../assets/js/config.js"></script>
+<script src="../data/books.js"></script>
+<script src="../assets/js/app.js"></script>
+<script src="../assets/js/admin.js"></script>
+</body>
+</html>
